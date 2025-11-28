@@ -1,0 +1,28 @@
+<div class="container">
+    <h1>Register</h1>
+    <form (ngSubmit)="adduserData()">
+        <label for="name">Name</label>
+        <input type="text" id="name" [(ngModel)]="userData.name" name="name" required placeholder="Enter Your Name"/>
+        <label for="age">Age</label>
+        <input type="number" id="age" [(ngModel)]="userData.age" name="age"  placeholder="age" [min]="18" [max]="80"/>
+        
+       <label for="address">Address</label>
+      <input type="text" id="addr" [(ngModel)]="userData.addr" name="addr" required placeholder="Enter Your Address"/>
+
+    <label for="email">Email</label>
+      <input type="text" id="email" [(ngModel)]="userData.email" name="email" required placeholder="Enter Your Email"/>
+
+    <label for="photo">Profile Photo</label>
+      <input type="file" id="profileph" (change)="onfileselected($event)"/>
+
+    <label for="username">User Name</label>
+      <input type="text" id="uname" [(ngModel)]="userData.uname" name="uname" required placeholder="Enter Your username"/>
+
+    <label for="password">Pasword</label>
+      <input type="password" id="pwd" [(ngModel)]="userData.password" name="password" required placeholder="Enter Your password"/>
+
+<button type="submit">Register</button>
+<br>
+<label class="text-success">{{RegResponse}}</label>
+    </form>
+</div>
